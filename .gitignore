@@ -1,0 +1,52 @@
+# Sensitive configuration files - NEVER commit these
+config/production.json
+config/local.json
+config/secrets.json
+config/settings.local.json
+
+# Cache files with potentially sensitive data
+config/cache.json
+data/
+logs/
+*.log
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Runtime files
+*.pid
+*.sock
+temp/
+tmp/
+
+# Node modules if we add any
+node_modules/
+package-lock.json
+
+# Personal data files
+*.db
+*.sqlite
+*.sql
+
+# Email templates with real data
+email/templates/*.personal.html
+email/output/
+
+# SSH keys and certificates
+*.key
+*.pem
+*.crt
+*.p12
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

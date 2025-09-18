@@ -1,0 +1,35 @@
+[Unit]
+Description=Firewalla Security Digest - Daily AI-powered security analysis
+Documentation=https://github.com/kdesch5000/firewalla-security-digest
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User={{USER}}
+Group={{USER}}
+WorkingDirectory={{PROJECT_DIR}}
+ExecStart=/usr/bin/node {{PROJECT_DIR}}/digest.js
+Environment=NODE_ENV=production
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# Resource limits for efficiency
+MemoryMax=128M
+CPUQuota=50%
+TimeoutStartSec=300
+
+# Security hardening
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths={{PROJECT_DIR}}/data {{PROJECT_DIR}}/config
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=firewalla-security-digest
+
+[Install]
+WantedBy=multi-user.target

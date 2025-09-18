@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="format-detection" content="telephone=no">
+    <title>{{subject}}</title>
+    <style>
+        /* CSS Reset for Email */
+        body, table, td, p, a, li, blockquote {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table, td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+        }
+
+        /* Main Styles */
+        :root {
+            --primary-color: #2c3e50;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --success-color: #27ae60;
+            --info-color: #3498db;
+            --background-light: #ffffff;
+            --background-dark: #1a1a1a;
+            --text-light: #2c3e50;
+            --text-dark: #e1e1e1;
+            --border-light: #ecf0f1;
+            --border-dark: #444444;
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background-light: var(--background-dark);
+                --text-light: var(--text-dark);
+                --border-light: var(--border-dark);
+            }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-light);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--background-light);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .header .timestamp {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .executive-summary {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--info-color);
+            margin: 20px;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .executive-summary h2 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .threat-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px;
+        }
+
+        .threat-card {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .threat-card.critical {
+            background: linear-gradient(135deg, var(--danger-color), #c0392b);
+        }
+
+        .threat-card.warning {
+            background: linear-gradient(135deg, var(--warning-color), #e67e22);
+        }
+
+        .threat-card.info {
+            background: linear-gradient(135deg, var(--info-color), #2980b9);
+        }
+
+        .threat-card .number {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .threat-card .label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .section {
+            margin: 20px;
+        }
+
+        .section h3 {
+            color: var(--primary-color);
+            font-size: 18px;
+            margin: 0 0 15px 0;
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: 5px;
+        }
+
+        .ip-list {
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            padding: 15px;
+        }
+
+        .ip-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .ip-entry:last-child {
+            border-bottom: none;
+        }
+
+        .ip-address {
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .ip-details {
+            font-size: 14px;
+            color: #666;
+            text-align: right;
+        }
+
+        .risk-high { color: var(--danger-color); }
+        .risk-medium { color: var(--warning-color); }
+        .risk-low { color: var(--success-color); }
+
+        /* Enhanced Threat Intelligence Styles */
+        .threat-intel-list {
+            margin: 15px 0;
+        }
+
+        .threat-intel-entry {
+            margin-bottom: 16px;
+            background-color: #fff;
+            border-radius: 8px;
+            border-left: 4px solid var(--danger-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .threat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .threat-risk-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .threat-details {
+            padding: 12px 16px;
+        }
+
+        .intel-row {
+            display: flex;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .intel-label {
+            min-width: 120px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        .intel-value {
+            font-size: 12px;
+            color: #495057;
+            flex: 1;
+        }
+
+        .warning-badge {
+            background-color: var(--warning-color);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            margin-left: 8px;
+        }
+
+        .threat-warning {
+            background-color: #fff3cd;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .threat-summary {
+            padding: 8px 16px;
+            background-color: #f8f9fa;
+            font-size: 11px;
+            color: #6c757d;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .ai-assessment {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 8px;
+        }
+
+        .ai-assessment h3 {
+            margin: 0 0 15px 0;
+            color: white;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .risk-level {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .risk-level.high {
+            background-color: var(--danger-color);
+        }
+
+        .risk-level.medium {
+            background-color: var(--warning-color);
+        }
+
+        .risk-level.low {
+            background-color: var(--success-color);
+        }
+
+        .action-items {
+            margin: 20px;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .action-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .chart-container {
+            text-align: center;
+            margin: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .footer {
+            background-color: #ecf0f1;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Mobile Responsiveness */
+        @media screen and (max-width: 480px) {
+            .email-container {
+                margin: 0;
+                border-radius: 0;
+                border-left: none;
+                border-right: none;
+            }
+
+            .threat-cards {
+                flex-direction: column;
+            }
+
+            .threat-card {
+                min-width: auto;
+            }
+
+            .ip-entry {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .ip-details {
+                text-align: left;
+            }
+
+            .section {
+                margin: 15px;
+            }
+
+            .header, .ai-assessment {
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+
+        /* Dark mode overrides for specific email clients */
+        [data-ogsc] body {
+            background-color: #1a1a1a !important;
+            color: #e1e1e1 !important;
+        }
+
+        [data-ogsc] .email-container {
+            background-color: #1a1a1a !important;
+            border-color: #444444 !important;
+        }
+
+        [data-ogsc] .executive-summary,
+        [data-ogsc] .ip-list,
+        [data-ogsc] .action-item,
+        [data-ogsc] .chart-container {
+            background-color: #2a2a2a !important;
+        }
+
+        [data-ogsc] .footer {
+            background-color: #333333 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>{{header_icon}} {{header_title}}</h1>
+            <p class="timestamp">{{timestamp}}</p>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="executive-summary">
+            <h2>📊 Executive Summary</h2>
+            <p>{{executive_summary}}</p>
+        </div>
+
+        <!-- Threat Overview Cards -->
+        <div class="threat-cards">
+            <div class="threat-card critical">
+                <div class="number">{{critical_threats}}</div>
+                <div class="label">Critical Threats</div>
+            </div>
+            <div class="threat-card warning">
+                <div class="number">{{auth_failures}}</div>
+                <div class="label">Auth Failures</div>
+            </div>
+            <div class="threat-card info">
+                <div class="number">{{port_scans}}</div>
+                <div class="label">Port Scans</div>
+            </div>
+            <div class="threat-card info">
+                <div class="number">{{blocked_connections}}</div>
+                <div class="label">Blocked IPs</div>
+            </div>
+        </div>
+
+        <!-- Top Threat IPs -->
+        {{#if top_threats}}
+        <div class="section">
+            <h3>🚨 Top Threat Sources</h3>
+            <div class="threat-intel-list">
+                {{#each top_threats}}
+                <div class="threat-intel-entry">
+                    <div class="threat-header">
+                        <span class="ip-address">{{ip}}</span>
+                        <span class="risk-{{risk_level}} threat-risk-badge">{{risk_label}}</span>
+                    </div>
+
+                    {{#if analysis}}
+                    <div class="threat-details">
+                        {{#if analysis.dns.hostname}}
+                        <div class="intel-row">
+                            <span class="intel-label">🌐 Hostname:</span>
+                            <span class="intel-value">{{analysis.dns.hostname}}</span>
+                            {{#unless analysis.dns.forward_lookup_matches}}<span class="warning-badge">⚠ DNS Mismatch</span>{{/unless}}
+                        </div>
+                        {{/if}}
+
+                        {{#if analysis.whois.org}}
+                        <div class="intel-row">
+                            <span class="intel-label">🏢 Organization:</span>
+                            <span class="intel-value">{{analysis.whois.org}}</span>
+                        </div>
+                        {{/if}}
+
+                        {{#if analysis.whois.country}}
+                        <div class="intel-row">
+                            <span class="intel-label">🌍 Country:</span>
+                            <span class="intel-value">{{analysis.whois.country}}</span>
+                            {{#if analysis.whois.asn}}<small>(ASN: {{analysis.whois.asn}})</small>{{/if}}
+                        </div>
+                        {{/if}}
+
+                        {{#if analysis.whois.network}}
+                        <div class="intel-row">
+                            <span class="intel-label">🔗 Network:</span>
+                            <span class="intel-value">{{analysis.whois.network}}</span>
+                        </div>
+                        {{/if}}
+
+                        {{#if analysis.reputation.malicious}}
+                        <div class="intel-row threat-warning">
+                            <span class="intel-label">⚠️ Threat Intel:</span>
+                            <span class="intel-value">Flagged as malicious</span>
+                        </div>
+                        {{/if}}
+                    </div>
+                    {{/if}}
+
+                    <div class="threat-summary">
+                        <small>{{attempts}} connection attempts{{#if categories}} • {{categories}}{{/if}}</small>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+        {{/if}}
+
+        <!-- Charts -->
+        {{#if chart_data}}
+        <div class="chart-container">
+            <h3>📈 Connection Analysis</h3>
+            <img src="data:image/svg+xml;base64,{{chart_data}}" alt="Security Analysis Chart" style="max-width: 100%; height: auto;">
+        </div>
+        {{/if}}
+
+        <!-- AI Security Assessment -->
+        <div class="ai-assessment">
+            <h3>🤖 AI Security Assessment</h3>
+            <p><span class="risk-level {{overall_risk_level}}">{{overall_risk_label}}</span></p>
+            <p>{{ai_assessment}}</p>
+        </div>
+
+        <!-- Action Items -->
+        {{#if action_items}}
+        <div class="action-items">
+            <h3>✅ Recommended Actions</h3>
+            {{#each action_items}}
+            <div class="action-item">
+                <div class="action-number">{{@index_plus_1}}</div>
+                <div>{{this}}</div>
+            </div>
+            {{/each}}
+        </div>
+        {{/if}}
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Generated by Firewalla Security Digest • {{generation_time}}<br>
+            📱 Optimized for mobile viewing • 🤖 Powered by Claude AI</p>
+            <p><small>This automated report analyzes the last 24 hours of security events.</small></p>
+        </div>
+    </div>
+</body>
+</html>

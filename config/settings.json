@@ -1,0 +1,88 @@
+{
+  "_note": "This is the EXAMPLE configuration - copy to settings.local.json for actual use",
+  "_github_safe": "This file contains no sensitive data and is safe for public repositories",
+
+  "firewalla": {
+    "host": "your-firewalla-hostname.local",
+    "user": "pi",
+    "port": 22,
+    "ssh_key_path": "~/.ssh/id_rsa",
+    "connection_timeout": 30
+  },
+
+  "email": {
+    "smtp_server": "localhost",
+    "smtp_port": 25,
+    "from": "admin@example.com",
+    "to": "user@example.com",
+    "subject_prefix": "🔒 Daily Security Digest",
+    "use_tls": false,
+    "username": null,
+    "password": null
+  },
+
+  "schedule": {
+    "time": "06:00",
+    "timezone": "America/Chicago"
+  },
+
+  "resource_limits": {
+    "max_runtime_minutes": 5,
+    "max_memory_mb": 100,
+    "max_firewalla_ssh_seconds": 30,
+    "max_ips_per_day": 50,
+    "max_email_size_kb": 100
+  },
+
+  "threat_intelligence": {
+    "cache_unknown_days": 7,
+    "cache_cloud_days": 30,
+    "rate_limit_ms": 1000,
+    "max_api_calls_per_day": 50
+  },
+
+  "ip_classification": {
+    "whitelist_dns": [
+      "8.8.8.8", "8.8.4.4",
+      "1.1.1.1", "1.0.0.1",
+      "208.67.222.222", "208.67.220.220",
+      "9.9.9.9"
+    ],
+
+    "whitelist_domains": [
+      "amazonaws.com",
+      "googleapis.com",
+      "microsoft.com",
+      "apple.com",
+      "cloudflare.com",
+      "netflix.com",
+      "spotify.com",
+      "youtube.com",
+      "facebook.com",
+      "twitter.com"
+    ],
+
+    "priority_scan_indicators": [
+      "unknown_reverse_dns",
+      "suspicious_countries",
+      "failed_auth_attempts",
+      "port_scan_activity",
+      "blocked_connections"
+    ]
+  },
+
+  "log_collection": {
+    "auth_log_lines": 100,
+    "firewall_log_lines": 200,
+    "scan_log_lines": 100,
+    "connection_limit": 50,
+    "time_window_hours": 24
+  },
+
+  "email_template": {
+    "subject_prefix": "🔒 Daily Security Digest",
+    "executive_summary_words": 100,
+    "max_threat_ips": 5,
+    "max_action_items": 3
+  }
+}

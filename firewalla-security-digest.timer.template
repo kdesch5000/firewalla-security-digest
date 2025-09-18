@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Firewalla Security Digest daily
+Documentation=https://github.com/kdesch5000/firewalla-security-digest
+Requires=firewalla-security-digest.service
+
+[Timer]
+OnCalendar=*-*-* {{SCHEDULE_TIME}}:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

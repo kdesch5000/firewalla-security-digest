@@ -1,0 +1,47 @@
+{
+  "name": "firewalla-security-digest",
+  "version": "1.0.0",
+  "description": "AI-powered daily security digest for Firewalla firewalls with mobile-optimized email reports",
+  "main": "digest.js",
+  "scripts": {
+    "start": "node digest.js",
+    "test": "node tests/test-suite.js",
+    "setup": "node scripts/setup.js",
+    "validate-config": "node scripts/validate-config.js",
+    "test-collector": "node collectors/firewalla-collector.js",
+    "test-filter": "node analysis/threat-filter.js",
+    "test-analyzer": "node analysis/claude-analyzer.js",
+    "cleanup-cache": "node scripts/cleanup.js"
+  },
+  "keywords": [
+    "security",
+    "firewall",
+    "monitoring",
+    "email",
+    "ai-analysis",
+    "threat-intelligence",
+    "mobile-optimized"
+  ],
+  "author": "Your Name <admin@example.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.0"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kdesch5000/firewalla-security-digest.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kdesch5000/firewalla-security-digest/issues"
+  },
+  "homepage": "https://github.com/kdesch5000/firewalla-security-digest#readme",
+  "os": [
+    "linux",
+    "darwin"
+  ],
+  "preferGlobal": false
+}
